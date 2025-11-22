@@ -1,0 +1,26 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card {
+    transform: translate3d(0, 0, 0);
+  }
+
+  input {
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 722px) {
+    
+    .end-date-picker {
+      margin-top: 5px;
+    }
+  }
+
+  @media (max-width: 505px) {
+    
+    nb-card-header {
+      flex-direction: column!important;
+    }
+
+  }
+}

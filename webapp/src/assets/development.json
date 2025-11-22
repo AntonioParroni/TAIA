@@ -1,0 +1,7 @@
+{
+  "debugging": true,
+
+  "API_ENDPOINTS": {
+    "PROJECTS": "https://localhost:5001/api/Projects"
+  }
+}

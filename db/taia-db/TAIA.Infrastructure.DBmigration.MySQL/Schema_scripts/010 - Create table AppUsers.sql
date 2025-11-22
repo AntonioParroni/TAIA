@@ -1,0 +1,4 @@
+CREATE TABLE AppUsers (
+  Login VARCHAR(64) PRIMARY KEY,
+  Name VARCHAR(128)
+)

@@ -1,0 +1,9 @@
+FROM node:14.15.5-alpine
+WORKDIR /usr/src/webapp/
+
+COPY ./package.json .
+RUN npm install
+
+COPY ./ .
+
+CMD ["npm", "run", "build:prod"]

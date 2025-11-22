@@ -1,0 +1,10 @@
+<ng2-completer       
+    [ngClass] = "{inputClass: true, 'status-danger' : isError}"
+    [(ngModel)] = "completerStr"
+    [dataService] = "completerConfig.dataService"
+    [minSearchLength] = "completerConfig.minSearchLength || 0"
+    [pause] = "completerConfig.pause || 0"
+    [placeholder] = "completerConfig.placeholder || 'Select...' "
+    (selected)="onEditedCompleter($event)"
+    (keyup)="onEditedTyped($event)">
+    </ng2-completer>

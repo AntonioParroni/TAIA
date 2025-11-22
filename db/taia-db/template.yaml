@@ -1,0 +1,57 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Taia DB Migration stack
+
+Parameters:
+  Subnets:
+    Type: CommaDelimitedList
+    Default: subnet-af5ad9c5,subnet-366ba67a,subnet-18699764
+  SecurityGroups:
+    Type: CommaDelimitedList
+    Default: sg-e8952490
+
+Resources:
+  TaiaDbFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./Taia.DB/
+      Handler: Taia.DB::Taia.DB.TaiaDbFunction::FunctionHandler
+      Runtime: dotnetcore3.1
+      Timeout: 600
+      Architectures:
+        - x86_64
+      Environment:
+        Variables:
+          CONNECTION_SECRET: !ImportValue 'taia-db-secret'
+      VpcConfig:
+        SecurityGroupIds: !Ref SecurityGroups
+        SubnetIds: !Ref Subnets
+      Policies:
+        - AWSLambdaExecute # Managed Policy
+        - AWSLambdaBasicExecutionRole # Managed Policy
+        - AWSLambdaVPCAccessExecutionRole # Managed Policy
+        - Version: '2012-10-17' # Policy Document
+          Statement:
+            - Effect: Allow
+              Action:
+                - secretsmanager:GetSecretValue
+                - secretsmanager:DescribeSecret
+                - secretsmanager:ListSecrets
+                - secretsmanager:ListSecretVersionIds
+              Resource:
+                - !ImportValue 'taia-db-secret'
+      Events:
+        CallApi:
+          Type: Api
+          Properties:
+            Path: /deploy
+            Method: get
+
+Outputs:
+  TaiaDbFunctionApi:
+    Description: "API Gateway endpoint URL for Prod stage for TaiaDb function"
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/deploy/"
+  TaiaDbFunction:
+    Description: "TaiaDb Lambda Function ARN"
+    Value: !GetAtt TaiaDbFunction.Arn

@@ -1,0 +1,96 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: ''
+Parameters:
+  DockerTag:
+    Type: String
+    Default: 0.0.1
+  VpcId:
+    Type: String
+    Default: vpc-4ba37821
+  Subnets:
+    Type: CommaDelimitedList
+    Default: subnet-af5ad9c5,subnet-366ba67a,subnet-18699764
+
+Globals:
+  Function:
+    Timeout: 100  
+Resources:
+  ApiEndpoint:
+    Type: 'AWS::EC2::VPCEndpoint'
+    Properties:
+      PolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: '*'
+            Resource: '*'
+      ServiceName: !Sub 'com.amazonaws.${AWS::Region}.execute-api'
+      PrivateDnsEnabled: true
+      VpcEndpointType: Interface
+      VpcId: !Ref VpcId
+      SubnetIds: !Ref Subnets
+
+  TaiaApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      Cors:
+        AllowMethods: "'GET, POST, PUT, DELETE, OPTIONS'"
+        AllowHeaders: "'Content-Type, Authorization'"
+        AllowOrigin: "'*'"
+        MaxAge: "'600'"
+      BinaryMediaTypes:
+        - application/pdf
+        - application/*
+        - "*~1*"
+      Auth:
+        DefaultAuthorizer: NONE
+        ResourcePolicy:
+          CustomStatements: {
+              Effect: 'Allow',
+              Action: 'execute-api:Invoke', 
+              Resource: ['execute-api:/*/*/*'],
+              Principal: '*',
+              Condition: {
+                StringEquals: {
+                'aws:sourceVpce': !Ref ApiEndpoint
+                }
+              }
+            }
+      EndpointConfiguration:
+        Type: PRIVATE
+        VPCEndpointIds:
+          - !Ref ApiEndpoint
+
+  TaiaPdfService:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      PackageType: Image
+      Events:
+        Taia:
+          Type: Api # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+            RestApiId:
+              Ref: TaiaApi
+    Metadata:
+      DockerTag: !Ref DockerTag
+      DockerContext: .
+      Dockerfile: Dockerfile.aws-pdf-service
+      DockerBuildArgs:
+        SAM_BUILD_MODE: run
+
+Outputs:
+  TaiaPdfApi:
+    Description: "API Gateway endpoint URL for Prod stage for Taia PDF Service"
+    Value: !Ref TaiaApi
+    Export:
+      Name: !Sub '${AWS::StackName}-TaiaPdfService'
+  TaiaPdfServiceUrl:
+    Description: "API Gateway endpoint URL for Prod stage for Taia PDF service"
+    Value: !Sub "https://${TaiaApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"
+    Export:
+      Name: !Sub '${AWS::StackName}-TaiaPdfServiceUrl'

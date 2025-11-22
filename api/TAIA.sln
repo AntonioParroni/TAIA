@@ -1,0 +1,54 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31410.357
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{E9DC5EE9-5F24-49D5-9356-58824BDB3231}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TAIA.Infrastructure.Data.MySQL", "TAIA.Infrastructure.Data.MySQL\TAIA.Infrastructure.Data.MySQL.csproj", "{3533FC99-A129-4D59-9984-567C2F2FD18F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TAIA.Domain", "TAIA.Domain\TAIA.Domain.csproj", "{5D28F4F3-D73B-4B1B-B5D9-5F032762F0BB}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TAIA.App", "TAIA.App\TAIA.App.csproj", "{6BF3CB77-80E2-492F-A080-38F1A43EE48B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TAIA.Api", "TAIA.Api\TAIA.Api.csproj", "{5D7D8BA0-EA84-4DE7-9BD7-9E43B05F86C2}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "TAIA.App.Tests", "TAIA.App.Tests\TAIA.App.Tests.csproj", "{22452FB3-DAC9-4A55-970C-64D3740F73EF}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{3533FC99-A129-4D59-9984-567C2F2FD18F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3533FC99-A129-4D59-9984-567C2F2FD18F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3533FC99-A129-4D59-9984-567C2F2FD18F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3533FC99-A129-4D59-9984-567C2F2FD18F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D28F4F3-D73B-4B1B-B5D9-5F032762F0BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D28F4F3-D73B-4B1B-B5D9-5F032762F0BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D28F4F3-D73B-4B1B-B5D9-5F032762F0BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D28F4F3-D73B-4B1B-B5D9-5F032762F0BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6BF3CB77-80E2-492F-A080-38F1A43EE48B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BF3CB77-80E2-492F-A080-38F1A43EE48B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BF3CB77-80E2-492F-A080-38F1A43EE48B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BF3CB77-80E2-492F-A080-38F1A43EE48B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D7D8BA0-EA84-4DE7-9BD7-9E43B05F86C2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D7D8BA0-EA84-4DE7-9BD7-9E43B05F86C2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D7D8BA0-EA84-4DE7-9BD7-9E43B05F86C2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D7D8BA0-EA84-4DE7-9BD7-9E43B05F86C2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{22452FB3-DAC9-4A55-970C-64D3740F73EF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{22452FB3-DAC9-4A55-970C-64D3740F73EF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{22452FB3-DAC9-4A55-970C-64D3740F73EF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{22452FB3-DAC9-4A55-970C-64D3740F73EF}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{3533FC99-A129-4D59-9984-567C2F2FD18F} = {E9DC5EE9-5F24-49D5-9356-58824BDB3231}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {CD272041-072B-4B73-96DE-F960C4AEC590}
+	EndGlobalSection
+EndGlobal

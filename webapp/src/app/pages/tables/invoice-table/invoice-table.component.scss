@@ -1,0 +1,32 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card {
+    transform: translate3d(0, 0, 0);
+    width: 100%!important;
+  }
+
+  @media (max-width: 510px) {
+    .filter-header {
+      padding-right: 0;
+      padding-left: 0;
+    }
+    
+    nb-card-body {
+      padding-right: 0;
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 576px) {
+    .param-container {
+      flex-direction: column!important;
+      align-items: center!important;
+      height: fit-content!important;
+    }
+      
+    .filter-header {
+      padding-bottom: 0;
+    }
+  }
+}

@@ -1,0 +1,8 @@
+<div *ngIf= "checkboxType === true">
+    <nb-checkbox [checked]="true" (change)="toggle($event)"> </nb-checkbox>
+</div>
+
+<div *ngIf= "checkboxType === false">
+    <nb-checkbox (change)="toggle($event)"> </nb-checkbox>
+</div>
+

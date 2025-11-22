@@ -1,0 +1,7 @@
+CREATE TABLE People (
+  ID INT PRIMARY KEY AUTO_INCREMENT,
+  PersonName VARCHAR(128),
+  PositionID INT NOT NULL,
+  FOREIGN KEY (PositionID) REFERENCES Positions (ID),
+  IsDeleted BOOLEAN DEFAULT false
+)

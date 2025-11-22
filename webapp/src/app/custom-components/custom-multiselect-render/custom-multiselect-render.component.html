@@ -1,0 +1,5 @@
+<div>
+    <div *ngFor="let val of value; let i = index">{{val.name}}
+        <span *ngIf="i !== value.length-1">, </span>
+    </div>
+</div>

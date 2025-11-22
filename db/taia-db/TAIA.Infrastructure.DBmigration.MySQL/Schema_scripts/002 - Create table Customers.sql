@@ -1,0 +1,14 @@
+CREATE TABLE Customers (
+  ID INT PRIMARY KEY AUTO_INCREMENT,
+  CustomerName VARCHAR(128),
+  Address VARCHAR(512),
+  Phone VARCHAR(64),
+  BankName VARCHAR(128),
+  BankAddress1 VARCHAR(256),
+  BankAddress2 VARCHAR(256),
+  SWIFT VARCHAR(16),
+  Currency VARCHAR(16),
+  CountryID INT NOT NULL,
+  FOREIGN KEY (CountryID) REFERENCES Countries (ID),
+  IsDeleted BOOLEAN DEFAULT false
+)

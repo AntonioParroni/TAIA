@@ -1,0 +1,53 @@
+@import '../../../@theme/styles/themes.scss';
+
+@include nb-install-component() {
+  button[nbTreeGridRowToggle] {
+    background: transparent;
+    border: none;
+    padding: 0;
+  }
+
+  .no-documents {
+      color: red;
+  }
+
+  .search-label {
+    display: block;
+  }
+  .search-input {
+    margin-bottom: 1rem;
+  }
+
+  .nb-column-Customer {
+    width: 100%;
+  }
+
+  ::ng-deep .row-toggle-button {
+    color: nb-theme(text-basic-color);
+  }
+
+  .nb-tree-grid-header-cell,
+  .nb-tree-grid-header-cell button {
+    text-transform: capitalize;
+  }
+
+  @media screen and (min-width: 400px) {
+    .nb-column-Customer {
+      width: 70%;
+    }
+    .nb-column-SendDate {
+      width: 30%;
+    }
+  }
+
+  @media screen and (min-width: 600px) {
+    .nb-column-Customer {
+      width: 50%;
+    }
+    .nb-column-SendDate,
+    .nb-column-PeriodStart,
+    .nb-column-PeriodEnd {
+      width: 16.5%;
+    }
+  }
+}

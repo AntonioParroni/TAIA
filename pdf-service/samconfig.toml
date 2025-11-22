@@ -1,0 +1,12 @@
+version = 0.1
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "taia-pdf-service"
+s3_bucket = "taia-deploy"
+s3_prefix = "taia-pdf-service"
+region = "eu-central-1"
+confirm_changeset = true
+capabilities = "CAPABILITY_IAM"
+image_repositories = ["TaiaPdfService=369136136263.dkr.ecr.eu-central-1.amazonaws.com/taia-pdf-service"]
+

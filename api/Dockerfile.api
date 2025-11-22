@@ -1,0 +1,24 @@
+#See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+FROM mcr.microsoft.com/dotnet/aspnet:5.0 AS base
+WORKDIR /app
+EXPOSE 80/tcp
+
+FROM mcr.microsoft.com/dotnet/sdk:5.0 AS build
+WORKDIR /src
+COPY ["TAIA.Api/TAIA.Api.csproj", "/src/TAIA.Api/"]
+RUN dotnet restore "TAIA.Api/TAIA.Api.csproj"
+COPY . .
+WORKDIR "/src/TAIA.Api/"
+RUN dotnet build "/src/TAIA.Api/TAIA.Api.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "/src/TAIA.Api/TAIA.Api.csproj" -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENV WAIT_VERSION 2.7.2
+ADD https://github.com/ufoscout/docker-compose-wait/releases/download/$WAIT_VERSION/wait /wait
+RUN chmod +x /wait
+ENTRYPOINT ["/bin/sh", "-c", "/wait && dotnet TAIA.Api.dll"]

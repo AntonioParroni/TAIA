@@ -1,0 +1,82 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Taia Cognito
+Parameters:
+  TaiaWebStackName:
+    Type: String
+    Default: 'taia-web'
+
+Resources:
+
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: Taia Users
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+      UsernameAttributes:
+        - email
+      Schema:
+        - AttributeDataType: String
+          Name: email
+          Required: true
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      AllowedOAuthFlows:
+        - code
+      AllowedOAuthScopes:
+        - email
+        - openid
+      AllowedOAuthFlowsUserPoolClient: true
+      LogoutURLs:
+        - https://taialogout.com
+      CallbackURLs:
+        - 'http://localhost:4200/login'
+        - Fn::Sub:
+            - "${Https}${Domain}/login"
+            - Https: 'https://'
+              Domain:
+                Fn::ImportValue:
+                  !Sub '${TaiaWebStackName}-TaiaUrl'   
+      ClientName: Taia Clients
+      UserPoolId: !Ref UserPool
+      GenerateSecret: true
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+  CognitoDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      Domain: 'taia-app'
+      UserPoolId: !Ref UserPool
+
+Outputs:
+
+  TaiaUserPool:
+    Description: 'TAIA User Pool'
+    Value: !Ref UserPool
+    Export:
+      Name: !Sub '${AWS::StackName}-TaiaUserPool'
+
+  TaiaUserPoolArn:
+    Description: 'TAIA User Pool Arn'
+    Value: !GetAtt UserPool.Arn
+    Export:
+      Name: !Sub '${AWS::StackName}-TaiaUserPoolArn'
+
+  TaiaUserPoolClient:
+    Description: 'TAIA User Pool Client'
+    Value: !Ref UserPoolClient
+    Export:
+      Name: !Sub '${AWS::StackName}-TaiaUserPoolClient'
+
+  TaiaUserPoolIdp:
+    Description: 'TAIA User Pool Idp'
+    Value: !Sub 'https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}'
+    Export:
+      Name: !Sub '${AWS::StackName}-TaiaUserPoolIdp'

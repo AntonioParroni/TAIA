@@ -1,0 +1,12 @@
+<nb-card class="d-flex justify-content-around m-0">
+    <nb-card-body class="d-flex justify-content-around">
+      <div class="progress-info" *ngFor="let item of infoData">
+        <div class="subtitle">{{ item.title }}</div>
+        <div class="h3">{{ item.value | ngxNumberWithCommas }}</div>
+        <div class="caption description">
+          <bdi>{{ item.description }}</bdi>
+        </div>
+      </div>
+    </nb-card-body>
+</nb-card>
+

@@ -1,0 +1,19 @@
+FROM public.ecr.aws/lambda/dotnet:5.0 AS base
+WORKDIR /var/task
+
+FROM mcr.microsoft.com/dotnet/sdk:5.0 AS build
+WORKDIR /src
+COPY ["TAIA.Api/TAIA.Api.csproj", "/src/TAIA.Api/"]
+RUN dotnet restore "TAIA.Api/TAIA.Api.csproj"
+COPY . .
+WORKDIR "/src/TAIA.Api/"
+RUN dotnet build "/src/TAIA.Api/TAIA.Api.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "/src/TAIA.Api/TAIA.Api.csproj" -c Release -o /app/publish
+
+FROM base AS final
+WORKDIR /var/task
+COPY ["keys.json", "."]
+COPY --from=publish /app/publish .
+CMD ["TAIA.Api::TAIA.Api.LambdaEntryPoint::FunctionHandlerAsync"]

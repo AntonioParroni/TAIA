@@ -1,0 +1,55 @@
+<nb-card class="d-flex flex-lg-row p-3" [formGroup] = "form" style="flex-wrap: wrap;">
+
+  <nb-card class="d-flex flex-row justify-content-around flex-wrap">
+    <div class="d-flex flex-row col-12 col-lg-6 col-md-6 param-container">
+      <nb-card-header class="d-flex align-items-center text-wrap col-12 col-sm-6 col-md-3 border-0 filter-header">Customer:</nb-card-header>
+      <nb-card-body class="col-12 col-sm-6">
+        <nb-select formControlName = 'customer' (selectedChange)="CustomerChange($event)">
+          <nb-option *ngFor="let item of customers; index as i" [value] ="item.id">{{item.customerName}}</nb-option>
+        </nb-select>
+      </nb-card-body>
+    </div>
+
+    <div class="d-flex flex-row col-12 col-lg-6 col-md-6 param-container">
+      <nb-card-header class="d-flex align-items-center text-wrap col-12 col-sm-6 col-md-3 border-0 filter-header">Invoice number:</nb-card-header>
+      <nb-card-body class="col-12 col-sm-6">
+        <input type="number" class="col-12" nbInput placeholder="Invoice number" formControlName = 'invoiceNumber'>
+      </nb-card-body>
+    </div>
+  </nb-card>
+
+  <nb-card class="d-flex flex-row justify-content-around flex-wrap mb-0">
+    <div class="d-flex flex-row col-12 col-md-6 param-container">
+      <nb-card-header class="d-flex align-items-center text-wrap col-12 col-sm-6 col-md-3 border-0 filter-header">Invoice date:</nb-card-header>
+      <nb-card-body class="col-12 col-sm-6">
+        <input nbInput class="col-12" placeholder="Invoice date" [nbDatepicker]="invoiceDate" formControlName = 'invoiceDate'>
+        <nb-datepicker #invoiceDate></nb-datepicker>
+      </nb-card-body>
+    </div>
+
+    <div class="d-flex flex-row col-12 col-md-6 param-container">
+      <nb-card-header class="d-flex align-items-center text-wrap col-12 col-sm-4 col-md-3 border-0 filter-header">Time period:</nb-card-header>
+      <nb-card-body class="col-12 col-sm-8">
+        <input nbInput class="col-12" placeholder="Range Picker" [nbDatepicker]="rangepicker" formControlName = 'timePicker'>
+        <nb-rangepicker #rangepicker></nb-rangepicker>
+      </nb-card-body>
+    </div>
+  </nb-card>
+
+  <div class="buttons-row d-flex align-items-center ml-auto mt-2">
+    <button nbButton status ='primary' outline (click)="generatePdf()">
+      Generate
+    </button>
+  </div>
+</nb-card>
+
+
+<nb-card>
+  <nb-card-header class="d-flex justify-content-between">
+    Invoices
+  </nb-card-header>
+  <nb-card-body>
+    <ng2-smart-table [settings]="settings" [source]="source" (deleteConfirm)="onDeleteConfirm($event)">
+    </ng2-smart-table>
+  </nb-card-body>
+</nb-card>

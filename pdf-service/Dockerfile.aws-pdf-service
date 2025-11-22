@@ -1,0 +1,36 @@
+# Only Lambda/NodeJS supports YUM package manager for dependencies download and installation
+FROM public.ecr.aws/lambda/nodejs:14 AS install
+WORKDIR /
+RUN yum install -y bzip2 tar
+RUN curl -LO https://bitbucket.org/ariya/phantomjs/downloads/phantomjs-2.1.1-linux-x86_64.tar.bz2
+RUN tar xf phantomjs-2.1.1-linux-x86_64.tar.bz2
+RUN ldd ./phantomjs-2.1.1-linux-x86_64/bin/phantomjs
+RUN yum install -y yum-utils rpmdevtools
+RUN cd /tmp && yumdownloader fontconfig.x86_64 freetype.x86_64 expat.x86_64 libpng && rpmdev-extract *.rpm
+RUN mkdir -p /deps
+RUN cp -v /tmp/*/usr/lib64/* /deps
+RUN cp -v /tmp/*/etc/fonts/fonts.conf /deps
+
+# Switching to common NodeJS image due to impossible PhantomJS installation on Lambda/NodeJS
+FROM node:14 AS build
+RUN mkdir -p /home/node/app/node_modules && chown -R node:node /home/node/app
+WORKDIR /home/node/app
+COPY package*.json ./
+USER node
+RUN npm install
+COPY --chown=node:node ./** ./
+RUN npm run build 
+
+#Switching back to Lambda/NodeJS image with our current lambda runtime 
+FROM public.ecr.aws/lambda/nodejs:14 AS setup
+COPY --from=build /home/node/app/dist ${LAMBDA_TASK_ROOT}
+COPY --from=install /deps  ${LAMBDA_TASK_ROOT}/fonts
+COPY ./fonts ${LAMBDA_TASK_ROOT}/fonts
+
+# Lambda itself
+FROM setup AS run
+WORKDIR ${LAMBDA_TASK_ROOT}
+ENV FONTCONFIG_PATH=${LAMBDA_TASK_ROOT}/fonts
+ENV LD_LIBRARY_PATH=${LAMBDA_TASK_ROOT}/fonts
+EXPOSE 3000
+CMD [ "lambda.handler" ]

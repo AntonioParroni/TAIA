@@ -1,0 +1,99 @@
+AWSTemplateFormatVersion: 2010-09-09
+
+Description: Taia Aurora serverless cluster
+
+Parameters:
+  DatabaseName:
+    Type: String
+    Default: taia
+  SecretName:
+    Type: String
+    Default: taia-cred-secret
+  DatabaseUsername:
+    Type: String
+    Default: root
+  VpcSecurityGroupId:
+    Type: AWS::EC2::SecurityGroup::Id
+    Default: sg-e8952490
+  VpcId:
+    Type: String
+    Default: vpc-4ba37821
+  Subnets:
+    Type: CommaDelimitedList
+    Default: subnet-af5ad9c5,subnet-366ba67a,subnet-18699764
+
+Resources:
+  TaiaDbSecret:
+    Type: 'AWS::SecretsManager::Secret'
+    Properties:
+      Description: A Secrets Manager secret for TAIA DB instance
+      Name: !Ref 'SecretName'
+      GenerateSecretString:
+        SecretStringTemplate: !Join ['', ['{"username": "', !Ref DatabaseUsername, '"}']]
+        GenerateStringKey: password
+        PasswordLength: 16
+        ExcludePunctuation: True
+  SecretRDSInstanceAttachment:
+    Type: 'AWS::SecretsManager::SecretTargetAttachment'
+    Properties:
+      SecretId: !Ref TaiaDbSecret
+      TargetId: !Ref DatabaseCluster
+      TargetType: 'AWS::RDS::DBCluster'
+
+  DatabaseCluster:
+    Type: AWS::RDS::DBCluster
+    Properties:
+      Engine: aurora-mysql
+      EngineMode: serverless
+      DatabaseName: !Ref DatabaseName
+      MasterUsername: !Join
+        - ''
+        - - '{{resolve:secretsmanager:'
+          - !Ref TaiaDbSecret
+          - '::username}}'
+      MasterUserPassword: !Join
+        - ''
+        - - '{{resolve:secretsmanager:'
+          - !Ref TaiaDbSecret
+          - '::password}}'
+      DBClusterIdentifier: !Ref AWS::StackName
+      BackupRetentionPeriod: 35
+      DeletionProtection: true
+      EnableHttpEndpoint: true # for HTTP API endpoint
+      ScalingConfiguration:
+        AutoPause: true
+        MaxCapacity: 2
+        MinCapacity: 1
+        SecondsUntilAutoPause: 900 # 15 min
+      VpcSecurityGroupIds:
+        - !Ref VpcSecurityGroupId
+  
+  SecretsEndpoint:
+    Type: 'AWS::EC2::VPCEndpoint'
+    Properties:
+      PolicyDocument:
+        Version: 2012-10-17
+        Statement:
+          - Effect: Allow
+            Principal: '*'
+            Action: '*'
+            Resource: '*'
+      ServiceName: !Sub 'com.amazonaws.${AWS::Region}.secretsmanager'
+      PrivateDnsEnabled: true
+      VpcEndpointType: Interface
+      VpcId: !Ref VpcId
+      SubnetIds: !Ref Subnets
+
+Outputs:
+  TaiaDbHost:
+    Value: !GetAtt DatabaseCluster.Endpoint.Address
+    Export:
+      Name: !Sub '${AWS::StackName}-host'
+  TaiaDbName:
+    Value: !Ref DatabaseName
+    Export:
+      Name: !Sub '${AWS::StackName}-name'
+  TaiaDbSecret:
+    Value: !Ref TaiaDbSecret
+    Export:
+      Name: !Sub '${AWS::StackName}-secret'

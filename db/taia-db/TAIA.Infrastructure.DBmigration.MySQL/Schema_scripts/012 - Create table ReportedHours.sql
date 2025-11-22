@@ -1,0 +1,12 @@
+CREATE TABLE ReportedHours (
+  ReportedHoursID INT PRIMARY KEY AUTO_INCREMENT,
+  TimeReportID INT NOT NULL,
+  PersonID INT NOT NULL,
+  ProjectID INT NOT NULL,
+  WorkDate DATE,
+  Hours DOUBLE,
+  CONSTRAINT FOREIGN KEY (TimeReportID) REFERENCES TimeReports (TimeReportID)
+      ON DELETE CASCADE,
+  FOREIGN KEY (PersonID) REFERENCES People (ID),
+  FOREIGN KEY (ProjectID) REFERENCES Projects (ID)
+)

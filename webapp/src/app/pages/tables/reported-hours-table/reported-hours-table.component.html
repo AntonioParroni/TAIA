@@ -1,0 +1,23 @@
+<nb-card>
+    <ngx-total-values [data] = "totalValues"></ngx-total-values>
+</nb-card>
+<nb-card>
+    <nb-card-header class="d-flex flex-row justify-content-between">
+      <div class="d-flex align-items-center">Reported hours</div>
+      <form class="d-flex align-items-center justify-content-center flex-wrap" [formGroup] = "form">
+        <div>
+              <input nbInput [nbDatepicker]="startPicker" formControlName = 'startDate' placeholder="Enter start date">
+              <nb-datepicker #startPicker></nb-datepicker>
+        </div>
+        <div class="ml-sm-2 end-date-picker">
+              <input nbInput [nbDatepicker]="endPicker" formControlName = 'endDate' placeholder="Enter end date">
+              <nb-datepicker #endPicker></nb-datepicker>
+        </div>
+        <button nbButton status="success" class="m-1 p-2" (click)="filterForDate()">Show results</button>
+      </form>
+    </nb-card-header>
+    <nb-card-body>
+      <ng2-smart-table [settings]="settings" [source]="source" >
+      </ng2-smart-table>
+    </nb-card-body>
+</nb-card>

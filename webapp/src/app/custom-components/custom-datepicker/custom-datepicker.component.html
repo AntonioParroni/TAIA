@@ -1,0 +1,10 @@
+<form class="d-flex align-items-center justify-content-center" [formGroup] = "form">
+    <nb-card>
+          <input nbInput
+                 [nbDatepicker]="formpicker"
+                 formControlName = 'timePicker'
+                 (ngModelChange)="onChange($event)"
+                 class="form-control ng-pristine">
+          <nb-datepicker #formpicker ></nb-datepicker>
+    </nb-card>
+</form>

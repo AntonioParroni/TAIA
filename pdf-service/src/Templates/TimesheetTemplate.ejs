@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+	<head>		
+		<!-- <link rel="preconnect" href="https://fonts.googleapis.com"> -->
+		<!-- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> -->
+		<!-- <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+		 -->
+		<link type="text/css" href="TimesheetStyle.css" rel="stylesheet">
+        <style>
+            <%= styles %>
+        </style>
+	</head>
+
+	<body>
+		<div id="main-container">
+		
+			<table id="table-header">
+				<tr>
+					<th id="logo"><img src="<%= imgSrc %>" alt="GreenM"></th>
+					<th>Monthly Time Sheet & Services Cost</th>
+					<th>Client <%=dataForPdf.Customer.CustomerName%></th>
+				</tr>
+			</table>
+			
+			<table id="table-time">
+				<tr>
+					<th>Time Period</th>
+					<th><%=dataForPdf.PeriodStart%> - <%=dataForPdf.PeriodEnd%></th>
+				</tr>
+			</table>
+			
+			<table id="table-persons">
+				<tr>
+					<th>Service Type</th>
+					<th>Contractor</th>
+					<th>Monthly Hours</th>
+					<th>Hourly Rate, EUR</th>
+					<th>Service Cost, EUR</th>
+				</tr>
+
+                <% if (dataForPdf.Services.length > 0) { %>
+                    <% dataForPdf.Services.forEach(service => {%>
+                       <tr>
+                            <td><%= service.ServiceType %></td>
+                            <td><%= service.Contractor %></td>
+                            <td class="right-text"><%= service.MonthlyHour %></td>
+                            <td class="right-text"><%= service.HourlyRate %></td>
+                            <td class="right-text"><%= service.ServiceCostInLocaleFormat %></td>
+                        </tr>
+                    <%  });%>
+                <% }%>
+
+			</table>
+			
+			<hr>
+			
+			<table id="table-summary">
+				<tr>
+					<th class="table-summary-values-left">Totals</th>
+					<th class="table-summary-values-right">Hours:</th>
+					<th class="table-summary-values-right"><%=dataForPdf.TotalHours%></th>
+					<th class="table-summary-values-right">EUR:</th>
+					<th class="table-summary-values-right"><%=dataForPdf.TotalSum%></th>
+				</tr>
+			</table>
+			
+		</div>
+	
+		<footer id="pageFooter">
+			<p>If you have any questions concerning this report, contact us</p>
+			<p>Phone Number +38(063) 238-53-31, Email Address::Alexey Litvin [alexey@greenm.io]</p>
+		</footer>
+
+	</body>
+</html>

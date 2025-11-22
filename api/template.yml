@@ -1,0 +1,113 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: ''
+Parameters:
+  DockerTag:
+    Type: String
+    Default: 0.0.1
+  TaiaCognitoStackName:
+    Type: String
+    Default: 'taia-cognito' 
+  PdfServiceStackName:
+    Type: String
+    Default: taia-pdf-service
+  Subnets:
+    Type: CommaDelimitedList
+    Default: subnet-af5ad9c5,subnet-366ba67a,subnet-18699764
+  SecurityGroups:
+    Type: CommaDelimitedList
+    Default: sg-e8952490 
+
+Globals:
+  Function:
+    Timeout: 300
+Resources:
+
+  TaiaApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      Cors:
+        AllowMethods: "'GET, POST, PUT, DELETE, OPTIONS'"
+        AllowHeaders: "'Access-Control-Allow-Headers, Access-Control-Allow-Origin, Origin, Accept, X-Requested-With, Content-Type, Access-Control-Request-Method, Access-Control-Request-Headers, Authorization'" 
+        AllowOrigin: "'*'"
+        MaxAge: "'600'"
+      BinaryMediaTypes:
+        - application/pdf
+      Auth:
+        DefaultAuthorizer: TaiaCognitoAuthorizer
+        AddDefaultAuthorizerToCorsPreflight: false
+        Authorizers:
+          TaiaCognitoAuthorizer:
+            UserPoolArn: 
+              'Fn::ImportValue': !Sub "${TaiaCognitoStackName}-TaiaUserPoolArn"
+            AuthType: "COGNITO_USER_POOLS"
+            Identity: # OPTIONAL
+              Header: Authorization 
+        AddDefaultAuthorizerToCorsPreflight: False      
+      GatewayResponses: 
+        DEFAULT_4XX: 
+          # DefaultResponse: true
+          ResponseTemplates:
+            "application/json": {"message": "Bad Request"}
+        DEFAULT_5XX:
+          # DefaultResponse: true
+          ResponseTemplates:
+            "application/json": {"message": "Internal Server Error"}
+        UNAUTHORIZED:
+          StatusCode: 401    
+
+  TaiaFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      PackageType: Image
+      Events:
+        Taia:
+          Type: Api # More info about API Event Source: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#api
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+            RestApiId:
+              Ref: TaiaApi
+      Environment:
+        Variables:
+          TaiaConnectionSecret: !ImportValue 'taia-db-secret'
+          PdfServiceUrl: 
+            Fn::ImportValue: 
+              !Sub '${PdfServiceStackName}-TaiaPdfServiceUrl'
+          CognitoIdp:
+            Fn::ImportValue:
+              !Sub '${TaiaCognitoStackName}-TaiaUserPoolIdp'
+      VpcConfig:
+        SecurityGroupIds: !Ref SecurityGroups
+        SubnetIds: !Ref Subnets
+      Policies:
+        - AWSLambdaExecute # Managed Policy
+        - AWSLambdaBasicExecutionRole # Managed Policy
+        - AWSLambdaVPCAccessExecutionRole # Managed Policy
+        - Version: '2012-10-17' # Policy Document
+          Statement:
+            - Effect: Allow
+              Action:
+                - secretsmanager:GetSecretValue
+                - secretsmanager:DescribeSecret
+                - secretsmanager:ListSecrets
+                - secretsmanager:ListSecretVersionIds
+              Resource:
+                - !ImportValue 'taia-db-secret'
+    Metadata:
+      DockerTag: !Ref DockerTag
+      DockerContext: .
+      Dockerfile: Dockerfile.aws-api
+      DockerBuildArgs:
+        SAM_BUILD_MODE: run        
+
+Outputs:
+  TaiaApi:
+    Description: "API Gateway endpoint URL for Prod stage for Taia function"
+    Value: !Ref TaiaApi
+    Export:
+      Name: !Sub '${AWS::StackName}-TaiaApi'
+
+
+           

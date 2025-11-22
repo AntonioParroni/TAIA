@@ -1,0 +1,8 @@
+CREATE TABLE PeopleAndProjects (
+  ID INT PRIMARY KEY AUTO_INCREMENT,
+  PersonID INT NOT NULL,
+  ProjectID INT NOT NULL,
+  FOREIGN KEY (PersonID) REFERENCES People (ID),
+  FOREIGN KEY (ProjectID) REFERENCES Projects (ID),
+  IsDeleted BOOLEAN DEFAULT false
+)

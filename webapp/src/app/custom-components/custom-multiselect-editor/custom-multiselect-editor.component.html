@@ -1,0 +1,11 @@
+<form #form="ngForm">
+    <nb-card>
+    <ngx-multiselect
+        [(ngModel)]="selectedValue"
+        [options]="dataCollection"
+        name="multiselect"
+        [required]="true"
+        (ngModelChange)="onEditedCompleter($event)">
+    </ngx-multiselect>
+    </nb-card>
+</form>

@@ -1,0 +1,6 @@
+CREATE TABLE Countries (
+  ID INT PRIMARY KEY AUTO_INCREMENT,
+  Country VARCHAR(128),
+  LocaleName VARCHAR(16),
+  IsDeleted BOOLEAN DEFAULT false
+)

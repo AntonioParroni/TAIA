@@ -1,0 +1,40 @@
+p {
+    font-family: Lato;
+  }
+
+input {
+    width: 100%;
+}
+
+nb-card {
+    margin: 0;
+    width: 100%;
+}
+
+form {
+    width: 100%;
+}
+
+::ng-deep ngx-multiselect > div {
+  width: 100%!important;
+}
+
+::ng-deep ngx-multiselect > div > button {
+  height: calc(1.5em + 0.75rem + 2px);
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #ced4da;
+  border-radius: 0.25rem;
+  align-items: center!important;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+::ng-deep ngx-multiselect div > button > div {
+  border-bottom: none!important;
+  padding: 0!important;
+  color: inherit;
+}
+
+::ng-deep ngx-multiselect div > button > div > span {
+  color: inherit;
+}

@@ -1,0 +1,28 @@
+<nb-card class="d-flex flex-row align-items-center flex-wrap p-2">
+  <div class="col-md-12 col-lg-6 col-xxxl-6">
+    <nb-card class="list-card mb-0" size="tiny">
+      <nb-list>
+        <nb-list-item *ngFor="let itemFile of files | async" class="p-2">
+              <div>{{itemFile.file.name}}</div>
+        </nb-list-item>
+      </nb-list>
+    </nb-card>
+  </div>
+  <div class="col-lg-6 d-flex justify-content-end flex-wrap">
+    <button nbButton status="primary" class="select-report-btn m-1" (click) = selectFiles()> 
+      <ng-template ngxInputFile>
+          Select Time Report
+      </ng-template>
+    </button>
+    <button nbButton status="success" (click)="uploadFiles()" class="m-1">Upload All</button>
+  </div>
+</nb-card>
+<nb-card>
+  <nb-card-header>
+    Time Reports
+  </nb-card-header>
+  <nb-card-body>
+    <ng2-smart-table [settings]="settings" [source]="source" (deleteConfirm)="onDeleteConfirm($event)">
+    </ng2-smart-table>
+  </nb-card-body>
+</nb-card>

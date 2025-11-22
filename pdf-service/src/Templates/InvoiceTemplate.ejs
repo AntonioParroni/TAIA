@@ -1,0 +1,183 @@
+<html lang="ru">
+<head>
+    <link type="text/css" href="InvoiceStyle.css" rel="stylesheet">
+            <style>
+                <%= styles %>
+            </style>
+</head>
+<body>
+
+    <table>
+        <tr>
+            <td class="border-column-bold">BENEFICIARY:</td>
+            <td class="border-column">
+                Name: GreenM LTD
+            </br>
+            Account Number: UAXXXXXXXXXXXXX
+            </br>
+            Address: 61058, 10 Nezalezhnosti Avenue, 716, Kharkiv, Ukraine
+            </br>
+            Phone: +38(063) 238-53-31
+            </td>
+        </tr>
+
+        <tr>
+            <td class="border-column-bold">BANK OF BENEFICIARY:</td>
+            <td class="border-column">
+                BANK NAME
+            </br>
+            GreenM Bank Address 1
+            </br>
+            GreenM Bank Address 2
+            </td>
+        </tr>
+
+    </table>
+
+    <br>
+    
+    <div style="font-weight: bold; margin-left:6px;"> &nbsp; BANK OF CORRESPONDENT:
+        <br>
+        <br>
+    </div>
+
+    <table>
+        <tr>
+            <td class="border-column-center">
+                <p class="paragraph-bold">Currency</p>
+                <p class="paragraph-normal"><%=dataForPdf.CustomerDetails.Currency%></p>
+            </td>
+            <td class="border-column-center">
+                <p class="paragraph-bold">Bank</p>
+                <p class="paragraph-normal">
+                    <%=dataForPdf.CustomerDetails.BankName%>
+                <br>
+                Bank Address 1: <%=dataForPdf.CustomerDetails.BankAddress1%>
+                <br>
+                Bank Address 2: <%=dataForPdf.CustomerDetails.BankAddress2%>
+                </p>
+            </td>
+            <td class="border-column-center">
+                <p class="paragraph-bold">Swift</p>
+                <p class="paragraph-normal"><%=dataForPdf.CustomerDetails.Swift%></p>
+            </td>
+            <td class="border-column-center">
+                <p class="paragraph-bold">Country</p>
+                <p class="paragraph-normal"><%=dataForPdf.CustomerDetails.Country%></p>
+            </td>
+        </tr>
+    </table>    
+
+    </br>
+
+    <table>
+        <tr>
+            <td class="border-column-bold">CUSTOMER:</td>
+            <td class="border-column">
+                Name: <%=dataForPdf.CustomerDetails.CustomerName%>
+            </br>
+            Address: <%=dataForPdf.CustomerDetails.CustomerAddress%>
+            </br>
+            </br>
+            Phone: <%=dataForPdf.CustomerDetails.CustomerPhone%>
+            </td>
+        </tr>
+    </table>    
+
+</br>
+
+    <table>
+        <tr>
+            <td>
+                &nbsp; &nbsp; INVOICE: # <%=dataForPdf.InvoiceNumber%>
+                <br>
+                &nbsp; &nbsp; DATE: <%=dataForPdf.InvoiceDate%>
+            </td>
+            <td>
+                Payment Period Till: <%=dataForPdf.PaymentPeriod%>
+            </td>
+        </tr>
+    </table>  
+
+</br>
+
+<table>
+    <tr>
+      <th class="border-column-bold">QUANTITY</th>
+      <th class="border-column-bold">DESCRIPTION</th>
+      <th class="border-column-bold">UNIT PRICE</th>
+      <th class="border-column-bold">AMOUNT</th>
+    </tr>
+    <tr>
+      <td class="border-column"> </td>
+      <td class="border-column">Payment Under Agreement Dated <%=dataForPdf.SignOffDate%>, SOW #2</td>
+      <td class="border-column"> </td>
+      <td class="border-column"> </td>
+    </tr>
+    <tr>
+      <td class="border-column" style="text-align: center;">1</td>
+      <td class="border-column">Software design and development</td>
+      <td class="border-column"> </td>
+      <td class="border-column" style="text-align: center;"><%=dataForPdf.CustomerDetails.Currency%> <%=dataForPdf.TotalPrice%></td>
+    </tr>
+
+    <tr style="height: 20px;">
+    </tr>
+        
+    <tr>
+        <td></td>
+        <td></td>
+        <td> &nbsp; SUBTOTAL</td>
+        <td class="border-column" style="text-align: center;"><%=dataForPdf.CustomerDetails.Currency%> <%=dataForPdf.TotalPrice%></td>
+      </tr>
+
+      <tr style="height: 20px;">
+        <td></td>
+        <td></td>
+        <td> &nbsp; VAT Fee</td>
+        <td style="text-align: center;"> <%=dataForPdf.VatFree%>% </td>
+      </tr>
+
+      <tr>
+        <td></td>
+        <td></td>
+        <td> &nbsp; SALES TAX </td>
+        <td class="border-column" style="text-align: center;"><%=dataForPdf.CustomerDetails.Currency%> <%=dataForPdf.SalesTax%></td>
+      </tr>
+
+      <tr style="height: 20px;">
+    </tr>
+
+      <tr>
+        <td></td>
+        <td></td>
+        <td> &nbsp; TOTAL</td>
+        <td class="border-column" style="text-align: center;"><%=dataForPdf.TotalBottom%></td>
+      </tr>
+
+  </table>
+
+
+  <div>
+    <p>&nbsp; &nbsp; Contractor GreenM LTD</p>
+    <p>&nbsp; &nbsp; Name  &nbsp; &nbsp; &nbsp; Oleksii Lytvyn  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; Signature</p>
+    <p>&nbsp; &nbsp; Title &nbsp; &nbsp; &nbsp; &nbsp; Director</p>
+</div>
+
+<br>
+<br>
+
+<div>
+        <p>&nbsp; &nbsp; If you have any questions concerning this report, contact us</p>
+        <p>&nbsp; &nbsp; Phone Number +38(063) 238-53-31, Email Address::Alexey Litvin [alexey@greenm.io]</p>
+</div>
+
+<br>
+<br>
+
+<div>
+    <p>&nbsp; &nbsp; THANK YOU FOR YOUR BUSINESS</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+@import '../../../@theme/styles/themes';
+
+@include nb-install-component() {
+  nb-card {
+    transform: translate3d(0, 0, 0);
+    box-sizing: border-box;
+  }
+
+  nb-list {
+    height: 40px;
+  }
+
+  nb-list-item {
+    height: 40px;
+  }
+
+  nb-card-body {
+    padding: 0;
+  }
+
+  ::ng-deep .select-report-btn > .ng-star-inserted > .input-file {
+    margin-bottom: 0!important;
+  }
+
+  button {
+    height: fit-content;
+  }
+
+  .list-card {
+    height: auto;
+  }
+}

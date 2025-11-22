@@ -1,0 +1,5 @@
+CREATE TABLE Positions (
+  ID INT PRIMARY KEY AUTO_INCREMENT,
+  PositionName VARCHAR(128),
+  IsDeleted BOOLEAN DEFAULT false
+)
